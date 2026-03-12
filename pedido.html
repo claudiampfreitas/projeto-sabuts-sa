@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<form id="formPedido">
+    <h3>Dados do Cliente</h3>
+
+    <label>Nome:</label>
+    <input type="text" name="nome" required>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" required>
+
+    <label>Endereço:</label>
+    <input type="text" name="endereco" required>
+
+    <h3>Escolha seus itens</h3>
+
+    <label><input type="checkbox" name="item[1][ativo]" value="1"> Torta de Frango — R$ 10,00</label>
+    <input type="number" name="item[1][qtd]" min="1" value="1">
+
+    <label><input type="checkbox" name="item[2][ativo]" value="1"> Empanado de Frango — R$ 8,00</label>
+    <input type="number" name="item[2][qtd]" min="1" value="1">
+
+    <label><input type="checkbox" name="item[3][ativo]" value="1"> Pastel Frito — R$ 5,00</label>
+    <input type="number" name="item[3][qtd]" min="1" value="1">
+	
+	<label><input type="checkbox" name="item[4][ativo]" value="1"> Refrigerante Lata — R$ 7,00</label>
+    <input type="number" name="item[4][qtd]" min="1" value="1">
+	
+	<label><input type="checkbox" name="item[5][ativo]" value="1"> Suco Natural — R$ 6,00</label>
+    <input type="number" name="item[5][qtd]" min="1" value="1">
+	
+	<label><input type="checkbox" name="item[6][ativo]" value="1"> Cerveja lata 350ml — R$ 6,00</label>
+    <input type="number" name="item[6][qtd]" min="1" value="1">
+	
+    <h3>Forma de pagamento</h3>
+
+    <select name="pagamento">
+        <option>Dinheiro</option>
+        <option>Cartão</option>
+        <option>Pix</option>
+    </select>
+
+    <button type="submit">Enviar Pedido</button>
+</form>
+
+
+<!-- MODAL -->
+<div id="modalPedido" style="display:none;">
+    <div class="modal-content">
+
+        <h2>Pedido Realizado!</h2>
+
+        <div id="dadosPedido"></div>
+
+        <br><br>
+
+        <!-- Novo botão para editar -->
+        <button id="btnEditarPedido" type="button">Editar Pedido</button>
+
+        <br><br>
+
+        <button type="button" onclick="fecharModal()">Fechar</button>
+
+    </div>
+</div>
+
+
+<script>
+document.getElementById('formPedido').addEventListener('submit', function(e){
+    e.preventDefault();
+    let formData = new FormData(this);
+
+    fetch('salvar_pedido.php', { method: 'POST', body: formData })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.erro){
+            alert("Erro ao enviar pedido: " + data.erro);
+            return;
+        }
+
+        // Preenche dados dentro do modal
+        let div = document.getElementById('dadosPedido');
+        div.innerHTML = `
+            <p><b>Cliente:</b> ${data.nome}</p>
+            <p><b>Telefone:</b> ${data.telefone}</p>
+            <p><b>Endereço:</b> ${data.endereco}</p>
+            <p><b>Pagamento:</b> ${data.pagamento}</p>
+            <p><b>Valor total:</b> R$ ${data.valor_total}</p>
+        `;
+
+        // Configura botão de edição
+        document.getElementById('btnEditarPedido').onclick = function() {
+            window.location.href = "editar_pedido.html?id=" + data.id;
+        };
+
+        // Mostra modal
+        document.getElementById('modalPedido').style.display = 'block';
+    })
+    .catch(err => {
+        console.error("Erro no fetch:", err);
+        alert("Erro inesperado ao enviar pedido.");
+    });
+});
+
+function fecharModal(){
+    document.getElementById('modalPedido').style.display = 'none';
+}
+</script>
+
+</body>
+</html>

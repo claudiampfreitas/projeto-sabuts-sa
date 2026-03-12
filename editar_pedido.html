@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Pedido</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<form id="formEditar">
+
+    <!-- ID OCULTO DO PEDIDO -->
+    <input type="hidden" name="id_pedido" id="id_pedido">
+
+    <h3>Dados do Cliente</h3>
+
+    <label>Nome:</label>
+    <input type="text" name="nome" id="nome" required>
+
+    <label>Telefone:</label>
+    <input type="text" name="telefone" id="telefone" required>
+
+    <label>Endereço:</label>
+    <input type="text" name="endereco" id="endereco" required>
+
+    <h3>Itens do Pedido</h3>
+    <div id="listaItens">Carregando produtos...</div>
+
+    <h3>Forma de pagamento</h3>
+    <select name="pagamento" id="pagamento">
+        <option>Dinheiro</option>
+        <option>Cartão</option>
+        <option>Pix</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Salvar Alterações</button>
+
+</form>
+
+<script>
+// --------------------------------------
+// PEGAR O ID DA URL
+// --------------------------------------
+const url = new URL(window.location.href);
+const idPedido = url.searchParams.get("id");
+
+if (!idPedido) {
+    alert("ID do pedido não informado.");
+    throw new Error("ID não encontrado.");
+}
+
+document.getElementById("id_pedido").value = idPedido;
+
+// --------------------------------------
+// CARREGAR PEDIDO E PRODUTOS
+// --------------------------------------
+function carregarPedido() {
+    fetch("get_pedido_cliente.php?id=" + idPedido)
+    .then(res => res.json())
+    .then(data => {
+        if (!data.success) {
+            alert("Erro ao carregar pedido: " + data.message);
+            return;
+        }
+
+        const pedido = data.pedido;
+        const div = document.getElementById("listaItens");
+        div.innerHTML = "";
+
+        // Preenche dados do cliente
+        document.getElementById("nome").value = pedido.cliente.nome;
+        document.getElementById("telefone").value = pedido.cliente.telefone;
+        document.getElementById("endereco").value = pedido.cliente.endereco;
+        document.getElementById("pagamento").value = pedido.forma_pagamento;
+
+        // Cria mapa dos itens já no pedido
+        const itensPedido = {};
+        pedido.itens.forEach(i => itensPedido[i.id_produto] = i.quantidade);
+
+        // Verifica se a lista de produtos existe
+        if (!data.produtos) {
+            alert("Erro: lista de produtos não disponível no PHP.");
+            return;
+        }
+
+        // Itera sobre todos os produtos
+        data.produtos.forEach(p => {
+            const qtdOriginal = itensPedido[p.id_produto];
+            const checked = qtdOriginal ? "checked" : "";
+            const disabled = qtdOriginal ? "" : "disabled";
+            const qtd = qtdOriginal || 1;
+
+            div.innerHTML += `
+                <div class="itemLinha">
+                    <label>
+                        <input type="checkbox" name="item[${p.id_produto}][ativo]" ${checked}>
+                        ${p.nome_produto} — R$ ${parseFloat(p.preco_unitario).toFixed(2).replace(".", ",")}
+                    </label>
+                    <input type="number" name="item[${p.id_produto}][qtd]" min="1" value="${qtd}" ${disabled} class="qtdItem">
+                </div>
+            `;
+        });
+
+        // Habilitar/desabilitar quantidade ao marcar/desmarcar
+        document.querySelectorAll(".itemLinha input[type=checkbox]").forEach(chk => {
+            chk.addEventListener("change", function() {
+                const qtd = this.parentElement.parentElement.querySelector(".qtdItem");
+                qtd.disabled = !this.checked;
+            });
+        });
+
+    })
+    .catch(err => {
+        console.error("Falha ao carregar pedido:", err);
+        alert("Erro ao carregar pedido.");
+    });
+}
+
+carregarPedido();
+
+// --------------------------------------
+// SALVAR ALTERAÇÕES
+// --------------------------------------
+document.getElementById("formEditar").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    fetch("salvar_edicao.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.erro) {
+            alert(data.erro);
+            return;
+        }
+
+        if (data.success) {
+            alert("Pedido atualizado com sucesso!");
+            // Redireciona para página de novo pedido
+            window.location.href = "pedido.html";
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Erro ao salvar alterações.");
+    });
+});
+</script>
+</body>
+</html>

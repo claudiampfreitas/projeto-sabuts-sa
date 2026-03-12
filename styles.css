@@ -1,0 +1,561 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Quickpen';
+    src: url('fonts/quickpen.ttf') format('truetype');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'BlendaScript';
+    src: url('fonts/Blenda-Script.otf') format('opentype');
+    font-weight: normal;
+}
+
+body {
+    font-family: Arial;
+    background: #E8C8A0;
+    color: #21090E;
+    line-height: 1.5;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    background: #693616;
+    padding: 20px 0;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #fff;
+    font-family: 'Quickpen', Arial, sans-serif;
+}
+
+.nav a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 20px;
+    font-family: 'BlendaScript', Arial, sans-serif;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    background: #E8C8A0;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 40px;
+    color: #002549;
+    margin-bottom: 16px;
+    font-family: 'BlendaScript', Arial, sans-serif;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: 'BlendaScript', Arial, sans-serif;
+    color: #002549; /* opcional: mesmo tom do h2 do hero */
+    font-size: 28px; /* ajuste se quiser o tamanho parecido com o hero h2 */
+    margin-bottom: 12px;
+}
+
+.btn {
+    background: #002549;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: 'BlendaScript', Arial, sans-serif;
+    font-size: 25px;
+    display: inline-block;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background: #004A8A;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+.btn-pequeno {
+    background: #002549;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-family: 'BlendaScript', Arial, sans-serif;
+    font-size: 22px;
+    display: block;
+    text-align: center;
+    max-width: 320px;
+    margin: 20px auto 0 auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: 0.3s ease;
+}
+
+.btn-pequeno:hover {
+    background: #004A8A;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.col-text, .col-card, .col-img {
+    flex: 1;
+    min-width: 280px;
+}
+
+.col-img-logo {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.col-img-logo img {
+    width: 330px;
+    height: auto;
+}
+
+.sobre {
+    padding: 60px 0;
+}
+
+.col-img img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.cardapio {
+    padding: 60px 0;
+    background: #E8C8A0;
+}
+
+.center {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.cards {
+    justify-content: center;
+}
+
+.card {
+    flex: 1;
+    min-width: 250px;
+    background: #EAE3C9;
+    padding: 20px;
+    border: 1px solid #DDD;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.onde-estamos {
+    padding: 60px 0;
+}
+
+.title {
+    color: #002549;
+    font-size: 40px;
+    margin-bottom: 16px;
+    font-family: 'BlendaScript', Arial, sans-serif;
+}
+
+.description {
+    font-size: 18px;
+    text-align: justify;
+    text-indent: 1.5em;
+}
+
+.col-card {
+    border-left: 1px solid #21090E;
+    padding-left: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.list {
+    list-style: none;
+}
+
+.item {
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.map-container {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 250px;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* Formulário de pedido */
+form {
+    max-width: 600px;
+    margin: auto;
+    background: #fff6f0;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* Botão de enviar pedido */
+button[type="submit"] {
+    margin-top: 20px;
+    padding: 14px;
+    width: 100%;
+    background: #693616;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'BlendaScript', Arial, sans-serif;
+    transition: 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background: #9c5a33;
+}
+
+/* Modal de pedido */
+#modalPedido {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+}
+
+#modalPedido .modal-content {
+    background: #fff6f0;
+    padding: 30px;
+    max-width: 450px;
+    margin: 10% auto;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+#modalPedido button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #693616;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'BlendaScript', Arial, sans-serif;
+    font-size: 16px;
+}
+
+#modalPedido button:hover {
+    background: #9c5a33;
+}
+
+/* Tabela de gerenciar pedidos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff6f0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #693616;
+    color: white;
+    font-family: 'BlendaScript', Arial, sans-serif;
+}
+
+tr:nth-child(even) {
+    background: #f0e6e0;
+}
+
+.item-list {
+    margin: 3px 0;
+}
+
+#modalLogin {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.6); /* fundo escuro translúcido */
+    z-index: 1000;
+}
+
+#modalLogin .modal-content {
+    background: #fff6f0; /* mesma cor do modal de pedidos */
+    padding: 30px;
+    max-width: 450px;
+    margin: 10% auto;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    font-family: 'BlendaScript', Arial, sans-serif;
+}
+
+#modalLogin input[type="text"],
+#modalLogin input[type="password"] {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+#modalLogin button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #693616;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'BlendaScript', Arial, sans-serif;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+#modalLogin button:hover {
+    background: #9c5a33;
+}
+
+.titulo-login {
+    font-family: 'BlendaScript', Arial, sans-serif;
+    color: #002549;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'BlendaScript', Arial, sans-serif;
+    color: #002549; /* opcional, para combinar com outros títulos */
+    font-size: 40px; /* opcional, para manter padrão dos títulos */
+    margin-bottom: 16px; /* opcional, espaçamento igual aos outros títulos */
+	text-align: center;
+}
+
+#formPedido h3,
+#formEditar h3 {
+    font-family: 'BlendaScript', Arial, sans-serif !important;
+    color: #002549;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.footer {
+    background: #693616;
+    color: #fff;
+    padding: 20px;
+    font-size: 25px;
+    text-align: center;
+    font-family: 'BlendaScript', Arial, sans-serif;
+}
+
+/* Para telas até 768px (tablets e celulares) */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .col-text, .col-card, .col-img, .col-img-logo {
+        min-width: 100%;
+        padding: 0;
+    }
+
+    .btn, .btn-pequeno {
+        width: 90%;
+        font-size: 20px;
+    }
+
+    .hero h2, .title {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+	
+	.header-flex {
+        flex-direction: column; /* Coloca logo e nav em coluna */
+        align-items: center;    /* Centraliza tudo */
+    }
+
+    .logo {
+        margin-bottom: 15px; /* Espaço entre logo e nav */
+        text-align: center;
+    }
+
+    .nav {
+        display: flex;
+        flex-direction: column; /* Links em coluna */
+        align-items: center;    /* Centraliza links */
+        gap: 10px;              /* Espaço entre os links */
+    }
+
+    .nav a {
+        font-size: 18px; /* Ajusta tamanho para telas menores */
+    }
+	
+	.cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+	
+	.col-card {
+        border-left: none;          /* remove a borda lateral */
+        border-top: 1px solid #21090E; /* coloca uma borda em cima */
+        padding-left: 0;            /* remove padding lateral */
+        padding-top: 20px;          /* adiciona espaço em cima */
+        margin-top: 20px;           /* distância entre as seções */
+    }
+	
+	.onde-estamos .col-card {
+        display: flex;
+        justify-content: center; /* centraliza horizontalmente */
+        align-items: center;     /* centraliza verticalmente */
+        text-align: center;       /* centraliza texto */
+        margin: 0 auto 20px auto; /* espaçamento embaixo */
+        padding: 0;
+    }
+
+    .onde-estamos .col-card .cards-container {
+        align-items: center; /* centraliza os itens dentro do container */
+    }
+
+    .onde-estamos .col-card .cards-container .list {
+        text-align: center; /* centraliza lista de contatos */
+    }
+
+    .onde-estamos .col-card .btn,
+    .onde-estamos .col-card .btn-pequeno {
+        margin: 10px auto; /* centraliza os botões */
+        display: block;
+    }
+}
+
+/* Celulares médios */
+@media (max-width: 480px) {
+
+    /* Cardápio — 1 coluna */
+    .cards {
+        grid-template-columns: 1fr !important;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card img {
+        max-width: 150px;
+    }
+
+    h1, h2 {
+        font-size: 26px;
+    }
+	
+	table {
+        width: 100%;          /* Garante que a tabela ocupe a largura total da tela */
+        font-size: 12px;      /* Reduz o tamanho da fonte para caber melhor */
+        overflow-x: auto;     /* Permite scroll horizontal se necessário */
+        display: block;       /* Necessário para scroll horizontal em alguns navegadores */
+    }
+
+    th, td {
+        padding: 10px 7px;     /* Reduz padding para não quebrar o layout */
+        word-wrap: break-word; /* Quebra palavras longas */
+    }
+
+    /* Se quiser cabeçalho fixo ou responsivo */
+    thead {
+        display: table-header-group;
+    }
+}

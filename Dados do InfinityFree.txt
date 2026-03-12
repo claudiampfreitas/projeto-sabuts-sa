@@ -1,0 +1,11 @@
+Name Site: espaco-sabuts-sa.infinityfree.me
+
+Hostname: sql104.infinityfree.com
+Name: if0_40545609_espaco_sabuts_sa
+Username: if0_40545609
+Password: xk2e2jQLBdntu
+
+Login para teste do Gerenciar Pedidos:
+
+login: sabuts.sa
+senha 12345

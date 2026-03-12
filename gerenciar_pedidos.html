@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Pedidos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Gerenciar Pedidos</h1>
+
+    <button id="btnDeletarSelecionados" style="background:red;color:white;padding:10px 20px;border:none;border-radius:8px;margin-bottom:15px;">
+        Deletar Selecionados
+    </button>
+
+    <div class="table-container">
+        <table id="tabelaPedidos">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="checkTodos"></th>
+                    <th>ID Pedido</th>
+                    <th>Cliente</th>
+                    <th>Telefone</th>
+                    <th>Endereço</th>
+                    <th>Pagamento</th>
+                    <th>Itens</th>
+                    <th>Valor Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Pedidos serão inseridos aqui -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function carregarPedidos() {
+            try {
+                const res = await fetch('get_pedidos.php');
+                const data = await res.json();
+
+                if (!data.success) {
+                    alert("Erro ao carregar pedidos: " + data.message);
+                    return;
+                }
+
+                const tbody = document.querySelector('#tabelaPedidos tbody');
+                tbody.innerHTML = '';
+
+                data.pedidos.forEach(pedido => {
+                    const tr = document.createElement('tr');
+
+                    const itensHTML = pedido.itens.map(i => 
+                        `<div class="item-list">${i.nome} x${i.qtd} — R$ ${i.subtotal}</div>`
+                    ).join('');
+
+                    tr.innerHTML = `
+                        <td><input type="checkbox" class="checkPedido" value="${pedido.id_pedido}"></td>
+                        <td>${pedido.id_pedido}</td>
+                        <td>${pedido.cliente.nome}</td>
+                        <td>${pedido.cliente.telefone}</td>
+                        <td>${pedido.cliente.endereco}</td>
+                        <td>${pedido.forma_pagamento}</td>
+                        <td>${itensHTML}</td>
+                        <td>R$ ${pedido.valor_total}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                // Selecionar todos
+                document.getElementById('checkTodos').onclick = function() {
+                    document.querySelectorAll('.checkPedido').forEach(chk => chk.checked = this.checked);
+                };
+
+            } catch (err) {
+                console.error(err);
+                alert("Erro ao buscar pedidos.");
+            }
+        }
+
+        carregarPedidos();
+
+        // Deletar pedidos selecionados
+        document.getElementById('btnDeletarSelecionados').addEventListener('click', async () => {
+            const selecionados = Array.from(document.querySelectorAll('.checkPedido:checked'))
+                .map(chk => chk.value);
+
+            if (selecionados.length === 0) {
+                alert("Nenhum pedido selecionado.");
+                return;
+            }
+
+            if (!confirm(`Deseja realmente deletar ${selecionados.length} pedido(s)?`)) return;
+
+            const formData = new FormData();
+            selecionados.forEach(id => formData.append('ids[]', id));
+
+            try {
+                const res = await fetch('deletar_pedido.php', { method: 'POST', body: formData });
+                
+                // Aqui é importante esperar a resposta como texto e checar JSON válido
+                const text = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch(e) {
+                    console.error("Resposta inválida do PHP:", text);
+                    alert("Erro ao deletar pedidos. Resposta do servidor inválida.");
+                    return;
+                }
+
+                if (data.success) {
+                    alert(data.message || "Pedidos deletados com sucesso!");
+                    carregarPedidos(); // Atualiza a tabela
+                } else {
+                    alert("Erro ao deletar pedidos: " + (data.message || "Erro desconhecido"));
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Erro ao deletar pedidos.");
+            }
+        });
+    </script>
+</body>
+</html>
